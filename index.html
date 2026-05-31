@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SIPAT | Environmental Intelligence & Advisory</title>
+  <meta name="description" content="SIPAT Environmental Intelligence & Advisory is a Philippines-based, Asia-Pacific-ready environmental intelligence firm providing GIS, ESG, climate resilience, environmental compliance, biodiversity, carbon, waste systems, and technical reporting support." />
+  <meta name="keywords" content="environmental intelligence, environmental consulting Philippines, GIS advisory, ESG Philippines, climate resilience, environmental compliance, biodiversity assessment, carbon stock assessment, waste characterization, Asia Pacific environmental consulting" />
+  <meta name="author" content="SIPAT Environmental Intelligence & Advisory" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="SIPAT Environmental Intelligence & Advisory" />
+  <meta property="og:description" content="Environmental Intelligence for Resilient Futures." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sipatenv.github.io/" />
+  <meta property="og:image" content="https://sipatenv.github.io/og-image.png" />
+
+  <link rel="canonical" href="https://sipatenv.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3D2E'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23D4A017' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%230E7490'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0B3D2E',
+            forestDark: '#082f24',
+            spatial: '#0E7490',
+            carbon: '#1E293B',
+            sandstone: '#D8C7A3',
+            signalGold: '#D4A017',
+            softWhite: '#F7F8F3'
+          },
+          boxShadow: {
+            soft: '0 18px 60px rgba(15, 23, 42, 0.10)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .terrain-grid {
+      background-image:
+        linear-gradient(to right, rgba(15,23,42,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15,23,42,.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .glass { backdrop-filter: blur(16px); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "SIPAT Environmental Intelligence & Advisory",
+    "description": "A Philippines-based, Asia-Pacific-ready environmental intelligence and advisory firm.",
+    "areaServed": ["Philippines", "Asia-Pacific"],
+    "serviceType": [
+      "Environmental intelligence",
+      "Environmental compliance and impact advisory",
+      "GIS and spatial analytics",
+      "Climate resilience and ESG support",
+      "Biodiversity and carbon assessment",
+      "Waste systems and circular economy advisory",
+      "Technical reporting"
+    ],
+    "url": "https://sipatenv.github.io/"
+  }
+  </script>
+</head>
+
+<body class="bg-softWhite text-slate-900">
+  <header class="sticky top-0 z-50 border-b border-slate-900/10 bg-white/90 glass">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-forest shadow-sm">
+          <svg class="h-7 w-7 text-signalGold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>
+          </svg>
+          <div class="absolute bottom-2 right-2 h-2 w-2 rounded-full bg-cyan-300"></div>
+        </div>
+        <div>
+          <p class="text-lg font-black tracking-tight text-slate-950">SIPAT</p>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-teal-700">Environmental Intelligence & Advisory</p>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-bold text-slate-700 md:flex">
+        <a href="#about" class="transition hover:text-teal-800">About</a>
+        <a href="#capabilities" class="transition hover:text-teal-800">Capabilities</a>
+        <a href="#approach" class="transition hover:text-teal-800">Approach</a>
+        <a href="#sectors" class="transition hover:text-teal-800">Sectors</a>
+        <a href="#contact" class="transition hover:text-teal-800">Contact</a>
+      </nav>
+
+      <a href="#contact" class="hidden rounded-2xl bg-forest px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-forestDark md:inline-flex">
+        Start a Project
+      </a>
+
+      <button id="menuBtn" class="rounded-xl border border-slate-200 p-2 md:hidden" aria-label="Open mobile menu">
+        <svg id="menuOpenIcon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+        <svg id="menuCloseIcon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden">
+      <div class="grid gap-3">
+        <a href="#about" class="mobile-link rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-800">About</a>
+        <a href="#capabilities" class="mobile-link rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-800">Capabilities</a>
+        <a href="#approach" class="mobile-link rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-800">Approach</a>
+        <a href="#sectors" class="mobile-link rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-800">Sectors</a>
+        <a href="#contact" class="mobile-link rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-teal-50 hover:text-teal-800">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="relative overflow-hidden bg-white">
+      <div class="absolute inset-0">
+        <div class="absolute -right-32 -top-32 h-[30rem] w-[30rem] rounded-full bg-teal-200/50 blur-3xl"></div>
+        <div class="absolute -bottom-40 left-0 h-[28rem] w-[28rem] rounded-full bg-cyan-200/50 blur-3xl"></div>
+      </div>
+      <div class="terrain-grid absolute inset-0"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-28">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-black text-teal-900">
+            🌐 Philippines-based · Asia-Pacific-ready
+          </div>
+
+          <h1 class="max-w-5xl text-5xl font-black leading-[1.02] tracking-tight text-slate-950 md:text-6xl lg:text-7xl">
+            Environmental Intelligence for Resilient Futures.
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-600 md:text-xl">
+            SIPAT helps institutions transform environmental evidence into spatial intelligence, compliance-ready documentation, climate-resilient plans, ESG-aligned insights, and sustainability decisions.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+            <a href="#contact" class="inline-flex h-12 items-center justify-center rounded-2xl bg-forest px-6 text-base font-black text-white transition hover:bg-forestDark">
+              Start a Project <span class="ml-2">→</span>
+            </a>
+            <a href="#capabilities" class="inline-flex h-12 items-center justify-center rounded-2xl border border-slate-300 bg-white px-6 text-base font-black text-slate-900 transition hover:border-teal-700 hover:text-teal-800">
+              View Capabilities
+            </a>
+          </div>
+
+          <div class="mt-10 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-2xl font-black text-forest">GIS</p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Spatial analytics</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-2xl font-black text-forest">ESG</p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Sustainability support</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <p class="text-2xl font-black text-forest">EIA</p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-slate-500">Compliance intelligence</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -left-8 -top-8 hidden rounded-3xl border border-white/70 bg-white/80 p-4 shadow-xl glass md:block">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700">⌖</div>
+              <div>
+                <p class="text-xs font-black uppercase tracking-[0.16em] text-slate-500">Spatial</p>
+                <p class="text-sm font-black text-slate-950">Decision Support</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-[2rem] border border-slate-200 bg-white p-4 shadow-soft">
+            <div class="rounded-[1.5rem] bg-gradient-to-br from-forest via-teal-800 to-cyan-800 p-7 text-white">
+              <div class="flex items-start justify-between gap-6">
+                <div>
+                  <p class="text-sm font-black uppercase tracking-[0.2em] text-teal-100">Intelligence Dashboard</p>
+                  <h2 class="mt-2 text-3xl font-black leading-tight">Observe. Analyze. Advise.</h2>
+                </div>
+                <div class="text-4xl text-signalGold">◉</div>
+              </div>
+
+              <div class="mt-8 grid gap-4">
+                <div class="rounded-2xl bg-white/12 p-5 ring-1 ring-white/15">
+                  <div class="mb-3 flex items-center gap-2 text-sm font-black text-teal-100">≈ Land · Water · Waste · Climate · Communities</div>
+                  <div class="h-3 rounded-full bg-white/20">
+                    <div class="h-3 w-[78%] rounded-full bg-white"></div>
+                  </div>
+                  <p class="mt-3 text-sm leading-6 text-teal-50">Integrated analysis across ecological, spatial, regulatory, and sustainability dimensions.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="rounded-2xl bg-white/12 p-5 ring-1 ring-white/15">
+                    <p class="text-4xl font-black">6</p>
+                    <p class="mt-1 text-sm text-teal-50">Capability platforms</p>
+                  </div>
+                  <div class="rounded-2xl bg-white/12 p-5 ring-1 ring-white/15">
+                    <p class="text-4xl font-black">APAC</p>
+                    <p class="mt-1 text-sm text-teal-50">International alignment</p>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-white p-5 text-slate-900">
+                  <p class="text-sm font-black uppercase tracking-[0.16em] text-teal-700">Knowledge Outputs</p>
+                  <div class="mt-4 grid gap-3 text-sm font-bold">
+                    <div>✓ Technical reports and compliance files</div>
+                    <div>✓ GIS maps and spatial intelligence products</div>
+                    <div>✓ Climate, ESG, and resilience documentation</div>
+                    <div>✓ Stakeholder-ready advisory presentations</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+      <div class="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-700">About SIPAT</p>
+          <h2 class="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">
+            A Philippines-based environmental intelligence and advisory firm.
+          </h2>
+          <p class="mt-6 text-lg leading-8 text-slate-600">
+            SIPAT provides science-based assessment, GIS and spatial analytics, environmental compliance support, climate and ESG advisory, biodiversity and carbon assessment, waste systems analysis, and technical reporting for public, private, academic, and development-sector partners.
+          </p>
+          <p class="mt-4 text-lg leading-8 text-slate-600">
+            The name is derived from the Filipino word <strong>sipat</strong>, meaning to observe, inspect, and examine. It reflects our work in carefully assessing environmental systems and translating evidence into decisions.
+          </p>
+        </div>
+
+        <div class="grid gap-5">
+          <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+            <h3 class="text-xl font-black text-slate-950">Observe</h3>
+            <p class="mt-2 leading-7 text-slate-600">We begin with careful site reading, field evidence, environmental context, and stakeholder realities.</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+            <h3 class="text-xl font-black text-slate-950">Analyze</h3>
+            <p class="mt-2 leading-7 text-slate-600">We transform observations into maps, metrics, interpretations, compliance narratives, and planning insights.</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+            <h3 class="text-xl font-black text-slate-950">Advise</h3>
+            <p class="mt-2 leading-7 text-slate-600">We translate technical findings into decisions, recommendations, reports, presentations, and implementation pathways.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="bg-white py-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-700">Capabilities</p>
+          <h2 class="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">
+            Integrated capability platforms for environmental decisions.
+          </h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">
+            Our work connects field science, spatial intelligence, compliance, resilience, and sustainability advisory.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <h3 class="text-lg font-black">Environmental Compliance & Impact</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">ECC/CNC support, EIA technical inputs, monitoring reports, environmental management plans, and agency-ready documentation.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <h3 class="text-lg font-black">GIS & Spatial Intelligence</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Professional mapping, suitability analysis, hazard overlays, land-use interpretation, watershed mapping, and planning-ready figures.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <h3 class="text-lg font-black">Climate, ESG & Resilience</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Climate risk screening, ESG documentation, DRRM integration, nature-based solutions, and resilience advisory outputs.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <h3 class="text-lg font-black">Biodiversity, Carbon & Natural Capital</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Biodiversity baseline studies, vegetation assessment, forest measurements, ecosystem services documentation, and carbon stock reporting.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <h3 class="text-lg font-black">Waste Systems & Circular Economy</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Waste characterization studies, waste audits, diversion planning, recycling systems, and circular economy strategy.</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-soft">
+            <h3 class="text-lg font-black">Research & Technical Reporting</h3>
+            <p class="mt-3 text-sm leading-7 text-slate-600">Research design, field protocols, technical writing, data visualization, publication-ready figures, and defensible reports.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="bg-slate-950 py-20 text-white">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-300">Advisory approach</p>
+          <h2 class="mt-3 text-4xl font-black tracking-tight md:text-5xl">Evidence-led, spatially aware, and implementation-oriented.</h2>
+          <p class="mt-6 text-lg leading-8 text-slate-300">SIPAT uses a transparent workflow that moves from scoping and field evidence to spatial analysis, documentation, advisory, and implementation support.</p>
+        </div>
+
+        <div class="grid gap-4">
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-5"><strong>01 Project Scoping</strong><p class="mt-1 text-sm leading-6 text-slate-300">Define objectives, site context, compliance needs, required outputs, datasets, and timeline.</p></div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-5"><strong>02 Field Intelligence</strong><p class="mt-1 text-sm leading-6 text-slate-300">Design field protocols, collect evidence, document conditions, and establish the technical basis of the work.</p></div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-5"><strong>03 Spatial & Technical Analysis</strong><p class="mt-1 text-sm leading-6 text-slate-300">Develop GIS outputs, indicators, visualizations, risk interpretations, and evidence-based findings.</p></div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-5"><strong>04 Documentation & Advisory</strong><p class="mt-1 text-sm leading-6 text-slate-300">Prepare reports, compliance files, sustainability narratives, and planning recommendations.</p></div>
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-5"><strong>05 Implementation Support</strong><p class="mt-1 text-sm leading-6 text-slate-300">Support technical presentations, stakeholder review, revisions, submission packaging, and next-step planning.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sectors" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-700">Sectors served</p>
+          <h2 class="mt-3 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Built for institutions that need credible environmental intelligence.</h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">SIPAT supports public, private, academic, and development-sector partners that require technical clarity, spatial intelligence, and decision-ready environmental documentation.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 font-bold shadow-sm">✓ Local government units</div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 font-bold shadow-sm">✓ National and regional agencies</div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 font-bold shadow-sm">✓ Development organizations</div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 font-bold shadow-sm">✓ Academic and research institutions</div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 font-bold shadow-sm">✓ Mining, infrastructure, and industry</div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 font-bold shadow-sm">✓ Cooperatives and community enterprises</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+      <div class="grid overflow-hidden rounded-[2rem] bg-forest shadow-soft lg:grid-cols-[0.92fr_1.08fr]">
+        <div class="p-8 text-white md:p-12">
+          <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-200">Start a project</p>
+          <h2 class="mt-3 text-4xl font-black tracking-tight md:text-5xl">Need environmental intelligence, technical documentation, or advisory support?</h2>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-teal-50">Send the project location, intended output, timeline, and available data. SIPAT can help define the scope and recommend the most practical technical pathway.</p>
+
+          <div class="mt-8 grid gap-4 text-sm font-bold">
+            <div>✉ connect@sipatenv.com</div>
+            <div>☎ +63 XXX XXX XXXX</div>
+            <div>⌖ Philippines-based · Serving national and international partners</div>
+          </div>
+        </div>
+
+        <div class="bg-white p-8 md:p-12">
+          <h3 class="text-2xl font-black text-slate-950">Project inquiry</h3>
+          <p class="mt-2 leading-7 text-slate-600">This form is a front-end placeholder. It can be connected later to email, Google Forms, Airtable, Notion, or a backend service.</p>
+
+          <form class="mt-6 grid gap-4" action="mailto:connect@sipatenv.com" method="post" enctype="text/plain">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="grid gap-2 text-sm font-black text-slate-700">Name<input class="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 font-medium outline-none focus:bg-white focus:ring-4 focus:ring-teal-700/20" name="name" placeholder="Your name" /></label>
+              <label class="grid gap-2 text-sm font-black text-slate-700">Email<input type="email" class="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 font-medium outline-none focus:bg-white focus:ring-4 focus:ring-teal-700/20" name="email" placeholder="you@email.com" /></label>
+            </div>
+            <label class="grid gap-2 text-sm font-black text-slate-700">Organization<input class="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 font-medium outline-none focus:bg-white focus:ring-4 focus:ring-teal-700/20" name="organization" placeholder="Agency, company, university, NGO, LGU, etc." /></label>
+            <label class="grid gap-2 text-sm font-black text-slate-700">Capability Needed
+              <select name="capability" class="h-12 rounded-2xl border border-slate-200 bg-slate-50 px-4 font-medium outline-none focus:bg-white focus:ring-4 focus:ring-teal-700/20">
+                <option>Environmental compliance and impact</option>
+                <option>GIS and spatial intelligence</option>
+                <option>Climate, ESG, and resilience</option>
+                <option>Biodiversity, carbon, and natural capital</option>
+                <option>Waste systems and circular economy</option>
+                <option>Research and technical reporting</option>
+                <option>Other advisory support</option>
+              </select>
+            </label>
+            <label class="grid gap-2 text-sm font-black text-slate-700">Message<textarea name="message" class="min-h-32 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none focus:bg-white focus:ring-4 focus:ring-teal-700/20" placeholder="Briefly describe your project, location, target deadline, and required output."></textarea></label>
+            <button class="mt-2 h-12 rounded-2xl bg-forest text-base font-black text-white transition hover:bg-forestDark" type="submit">Send Inquiry →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm font-semibold text-slate-600 md:flex-row md:items-center md:justify-between lg:px-8">
+      <p>© 2026 SIPAT Environmental Intelligence & Advisory. All rights reserved.</p>
+      <p>Environmental Intelligence · ESG · GIS · Climate · Planning · Compliance · Research</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const openIcon = document.getElementById('menuOpenIcon');
+    const closeIcon = document.getElementById('menuCloseIcon');
+    const links = document.querySelectorAll('.mobile-link');
+
+    function toggleMenu() {
+      mobileMenu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    links.forEach(link => link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    }));
+  </script>
+</body>
+</html>
